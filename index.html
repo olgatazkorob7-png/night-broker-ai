@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#132127" />
+  <meta name="description" content="Ночной брокер — AI-квалификатор входящих лидов для агентств недвижимости." />
+  <title>Ночной брокер — AI-квалификатор лидов</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Ночной брокер — обзор">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M26.8 7.4a14.2 14.2 0 1 0 5.8 25.3A15.5 15.5 0 0 1 26.8 7.4Z" fill="currentColor"/><circle cx="30.4" cy="10.2" r="2.1" fill="#B2E8D0"/><path d="M8 31.8h8.6" stroke="#B2E8D0" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>ночной брокер</strong><small>AI для недвижимости</small></span>
+      </a>
+
+      <button class="workspace-switcher" type="button" aria-label="Рабочее пространство">
+        <span class="workspace-avatar">ОК</span>
+        <span class="workspace-copy"><strong>Дом и Город</strong><small>Москва · агентство</small></span>
+        <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </button>
+
+      <div class="side-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="side-nav" aria-label="Главная навигация">
+        <button class="nav-item is-active" type="button" data-page="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="4.5" rx="1.6"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+          <span>Обзор</span>
+        </button>
+        <button class="nav-item" type="button" data-page="leads">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.7a3.3 3.3 0 0 0-3.3-3.3H6.3A3.3 3.3 0 0 0 3 18.3V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M17 11.5a3.5 3.5 0 0 0 0-7M21 20v-1.7a3.3 3.3 0 0 0-2.5-3.2"/></svg>
+          <span>Лиды</span><span class="nav-count" id="nav-lead-count">—</span>
+        </button>
+        <button class="nav-item" type="button" data-page="dialogs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2 1.4-4.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12.5 11.5h.01M17 11.5h.01"/></svg>
+          <span>Диалоги</span><span class="nav-dot" aria-label="Есть новые диалоги"></span>
+        </button>
+        <button class="nav-item" type="button" data-page="channels">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="m4.5 7 7.5 5.8L19.5 7M8 3.5v4M16 3.5v4"/></svg>
+          <span>Каналы</span>
+        </button>
+      </nav>
+
+      <div class="side-caption side-caption-spaced">УПРАВЛЕНИЕ</div>
+      <nav class="side-nav" aria-label="Управление">
+        <button class="nav-item" type="button" data-page="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="m19.4 13.5 1.2.9-1.4 2.5-1.4-.5a8 8 0 0 1-1.5.9l-.2 1.5h-2.9l-.3-1.5a8 8 0 0 1-1.6-.9l-1.4.5-1.4-2.5 1.2-.9a7 7 0 0 1 0-1.9l-1.2-.9 1.4-2.5 1.4.5a8 8 0 0 1 1.6-.9l.3-1.5h2.9l.2 1.5a8 8 0 0 1 1.5.9l1.4-.5 1.4 2.5-1.2.9a7 7 0 0 1 0 1.9Z" transform="translate(-1.2 -1.1) scale(1.1)"/></svg>
+          <span>Настройки</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="shift-card">
+        <div class="shift-head"><span class="pulse-dot"></span><span>НОЧНАЯ СМЕНА</span><span class="shift-status">ON</span></div>
+        <strong>20:00 <span>—</span> 08:00</strong>
+        <small>Автоответы работают</small>
+        <div class="shift-progress"><span></span></div>
+        <div class="shift-foot"><span>Смена идёт</span><span id="sidebar-clock">—</span></div>
+      </div>
+      <div class="sidebar-profile">
+        <div class="profile-avatar">ОК<span class="profile-online"></span></div>
+        <div class="profile-copy"><strong>Ольга Кузнецова</strong><small>Администратор</small></div>
+        <button class="profile-more" type="button" aria-label="Меню профиля">···</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+          <div class="breadcrumb"><span>Дом и Город</span><i>/</i><strong id="breadcrumb-current">Обзор</strong></div>
+        </div>
+        <div class="topbar-right">
+          <span class="demo-pill"><span></span>ДЕМО-РЕЖИМ</span>
+          <span class="topbar-divider"></span>
+          <span class="duty-label" id="duty-label">Дежурство включено</span>
+          <button class="duty-switch is-on" id="duty-switch" type="button" role="switch" aria-checked="true" aria-label="Переключить дежурство"><span></span></button>
+          <button class="topbar-avatar" type="button" aria-label="Профиль">ОК</button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-view" tabindex="-1">
+        <div class="loading-state"><span class="loading-spinner"></span><span>Загружаем рабочее пространство…</span></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-root" id="modal-root"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
